@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan huta & huruk</title>
+    <!-- Font dan Tailwind CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        'champagne': '#F7E7C8',
+                        'gold-accent': '#C5A367',
+                        'dark-text': '#333333',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F5F0;
+            color: #333333;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Efek Parallax pada hero image */
+        .parallax-bg {
+            background-image: url('https://placehold.co/1200x800/e0e0e0/505050?text=huta+and+huruk');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100vh;
+        }
+
+        /* Animasi fade in saat scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Gaya custom untuk galeri */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Musik Latar -->
+    <audio id="background-music" loop>
+        <!-- Ganti 'musik_pernikahan.mp3' dengan nama file musik Anda.
+             Pastikan file musik berada di folder yang sama dengan file HTML ini. -->
+        <source src="dj tia.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    <button id="music-button" class="fixed bottom-4 right-4 z-50 bg-gold-accent text-white rounded-full p-4 shadow-lg transition-transform duration-300 hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-6 h-6" viewBox="0 0 16 16">
+            <path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.394z"/>
+        </svg>
+    </button>
+    
+    <!-- Bagian Hero -->
+    <header class="parallax-bg flex flex-col justify-center items-center text-center text-white relative">
+        <div class="absolute inset-0 bg-black opacity-30"></div>
+        <div class="z-10 p-6 max-w-xl">
+            <h1 class="text-3xl md:text-5xl font-serif font-bold tracking-wide leading-tight drop-shadow-lg">
+                huta & huruk
+            </h1>
+            <p class="text-lg md:text-xl font-light mt-4 drop-shadow-md">
+                Mengundang Anda
+            </p>
+            <p class="text-sm md:text-base font-light mt-2">
+                untuk merayakan cinta kami
+            </p>
+            <p class="text-xl md:text-2xl font-serif font-semibold mt-6">
+                03 September 2025
+            </p>
+        </div>
+    </header>
+
+    <main class="relative z-20 bg-white shadow-xl rounded-t-3xl -mt-12 md:-mt-20 py-12 px-4 md:py-20 md:px-8">
+        
+        <!-- Bagian Countdown -->
+        <section id="countdown" class="fade-in text-center mb-16 md:mb-24">
+            <h2 class="section-title text-4xl font-serif font-semibold text-gold-accent mb-6">Hitung Mundur</h2>
+            <div class="flex justify-center space-x-4 md:space-x-8 text-dark-text">
+                <div class="text-center">
+                    <p id="days" class="text-4xl md:text-6xl font-serif font-bold text-gold-accent">00</p>
+                    <p class="text-sm md:text-lg font-light mt-2">Hari</p>
+                </div>
+                <div class="text-center">
+                    <p id="hours" class="text-4xl md:text-6xl font-serif font-bold text-gold-accent">00</p>
+                    <p class="text-sm md:text-lg font-light mt-2">Jam</p>
+                </div>
+                <div class="text-center">
+                    <p id="minutes" class="text-4xl md:text-6xl font-serif font-bold text-gold-accent">00</p>
+                    <p class="text-sm md:text-lg font-light mt-2">Menit</p>
+                </div>
+                <div class="text-center">
+                    <p id="seconds" class="text-4xl md:text-6xl font-serif font-bold text-gold-accent">00</p>
+                    <p class="text-sm md:text-lg font-light mt-2">Detik</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Cerita Cinta -->
+        <section class="fade-in text-center mb-16 md:mb-24 px-4 md:px-12 max-w-3xl mx-auto">
+            <h2 class="section-title text-4xl font-serif font-semibold text-gold-accent mb-6">Cerita Kami</h2>
+            <p class="font-light leading-relaxed text-lg">
+                bacot
+            </p>
+        </section>
+
+        <!-- Bagian Acara -->
+        <section class="fade-in text-center mb-16 md:mb-24">
+            <h2 class="section-title text-4xl font-serif font-semibold text-gold-accent mb-12">Detail Acara</h2>
+            <div class="flex flex-col md:flex-row justify-center space-y-8 md:space-y-0 md:space-x-12 px-4">
+                <div class="bg-champagne p-8 rounded-2xl shadow-lg transition-transform hover:scale-105 duration-300 flex-1">
+                    <h3 class="text-3xl font-serif font-semibold text-gold-accent mb-4">Akad Nikah</h3>
+                    <p class="text-lg font-medium mb-2">Rabu, 03 September 2025</p>
+                    <p class="text-sm">Pukul 16:04 WIB</p>
+                    <p class="text-sm mt-4">Bertempat di</p>
+                    <p class="text-lg font-semibold">Malang</p>
+                </div>
+                <div class="bg-champagne p-8 rounded-2xl shadow-lg transition-transform hover:scale-105 duration-300 flex-1">
+                    <h3 class="text-3xl font-serif font-semibold text-gold-accent mb-4">Resepsi</h3>
+                    <p class="text-lg font-medium mb-2">Rabu, 03 September 2025</p>
+                    <p class="text-sm">Pukul 19:08 WIB</p>
+                    <p class="text-sm mt-4">Bertempat di</p>
+                    <p class="text-lg font-semibold">batu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Google Maps -->
+        <section class="fade-in text-center mb-16 md:mb-24">
+            <h2 class="section-title text-4xl font-serif font-semibold text-gold-accent mb-6">Lokasi</h2>
+            <div class="max-w-4xl mx-auto rounded-xl overflow-hidden shadow-lg h-[300px] md:h-[400px]">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1136.9538356191632!2d112.6300971206689!3d-7.966453181878306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd6294d13e3146d%3A0xc6c768997576569e!2sMalang%2C%20East%20Java%2C%20Indonesia!5e0!3m2!1sen!2sid!4v1625841793774!5m2!1sen!2sid"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+        </section>
+
+        <!-- Bagian Galeri Foto -->
+        <section class="fade-in text-center mb-16 md:mb-24">
+            <h2 class="section-title text-4xl font-serif font-semibold text-gold-accent mb-6">Galeri</h2>
+            <div class="gallery-grid max-w-4xl mx-auto">
+                <img src="https://placehold.co/800x600/e0e0e0/505050?text=Foto+1" alt="Galeri Foto 1" class="rounded-xl shadow-lg w-full h-auto">
+                <img src="https://placehold.co/800x600/e0e0e0/505050?text=Foto+2" alt="Galeri Foto 2" class="rounded-xl shadow-lg w-full h-auto">
+                <img src="https://placehold.co/800x600/e0e0e0/505050?text=Foto+3" alt="Galeri Foto 3" class="rounded-xl shadow-lg w-full h-auto">
+                <img src="https://placehold.co/800x600/e0e0e0/505050?text=Foto+4" alt="Galeri Foto 4" class="rounded-xl shadow-lg w-full h-auto">
+                <img src="https://placehold.co/800x600/e0e0e0/505050?text=Foto+5" alt="Galeri Foto 5" class="rounded-xl shadow-lg w-full h-auto">
+                <img src="https://placehold.co/800x600/e0e0e0/505050?text=Foto+6" alt="Galeri Foto 6" class="rounded-xl shadow-lg w-full h-auto">
+            </div>
+        </section>
+
+        <!-- Bagian Wedding Gift -->
+        <section class="fade-in text-center mb-16 md:mb-24 max-w-2xl mx-auto">
+            <h2 class="section-title text-4xl font-serif font-semibold text-gold-accent mb-6">Wedding Gift</h2>
+            <p class="mb-4 font-light text-lg">
+                Jika Anda ingin mengirimkan hadiah, Anda dapat mengirimkannya melalui transfer bank.
+            </p>
+            <div class="bg-champagne p-6 rounded-xl shadow-lg">
+                <p class="font-bold text-xl md:text-2xl mb-2">No. Rekening</p>
+                <p id="account-number" class="text-2xl md:text-3xl font-serif font-bold tracking-wider text-gold-accent mb-4">
+                    235243625735
+                </p>
+                <button id="copy-button" class="bg-gold-accent text-white px-6 py-2 rounded-full shadow-md hover:bg-opacity-90 transition-all duration-300">
+                    Salin No. Rekening
+                </button>
+                <p id="copy-message" class="mt-2 text-sm text-green-700 opacity-0 transition-opacity duration-300">Berhasil disalin!</p>
+            </div>
+        </section>
+
+        <!-- Bagian Ucapan & RSVP -->
+        <section class="fade-in text-center max-w-2xl mx-auto">
+            <h2 class="section-title text-4xl font-serif font-semibold text-gold-accent mb-6">Buku Tamu</h2>
+            <p class="mb-6 font-light text-lg">jancuk</p>
+            <form id="rsvp-form" class="bg-champagne p-8 rounded-2xl shadow-lg text-left">
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-dark-text mb-1">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" class="w-full px-4 py-2 rounded-lg border border-gold-accent focus:outline-none focus:ring-2 focus:ring-gold-accent transition-all" required>
+                </div>
+                <div class="mb-4">
+                    <label for="message" class="block text-sm font-medium text-dark-text mb-1">Pesan / Ucapan</label>
+                    <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 rounded-lg border border-gold-accent focus:outline-none focus:ring-2 focus:ring-gold-accent transition-all" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gold-accent text-white py-3 rounded-lg font-semibold shadow-md hover:bg-opacity-90 transition-colors duration-300">
+                    Kirim Ucapan
+                </button>
+                <div id="message-box" class="mt-4 text-center p-4 rounded-lg hidden"></div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 text-sm text-gray-500">
+        <p>&copy; 2025 huta & huruk. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Skrip JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Logika Countdown Timer
+            const weddingDate = new Date('2025-09-03T16:04:00').getTime();
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            const countdown = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                if (distance < 0) {
+                    clearInterval(countdown);
+                    document.getElementById('countdown').innerHTML = '<h2 class="text-4xl font-serif font-semibold text-gold-accent">Kami Telah Menikah!</h2>';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = days.toString().padStart(2, '0');
+                hoursEl.textContent = hours.toString().padStart(2, '0');
+                minutesEl.textContent = minutes.toString().padStart(2, '0');
+                secondsEl.textContent = seconds.toString().padStart(2, '0');
+            }, 1000);
+
+            // Logika Animasi Fade-in saat scroll
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            fadeInElements.forEach(el => observer.observe(el));
+
+            // Logika Musik Latar
+            const musicButton = document.getElementById('music-button');
+            const music = document.getElementById('background-music');
+            let isPlaying = false;
+            
+            musicButton.addEventListener('click', () => {
+                if (isPlaying) {
+                    music.pause();
+                    musicButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-6 h-6" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.394z"/></svg>`;
+                } else {
+                    music.play();
+                    musicButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-6 h-6" viewBox="0 0 16 16"><path d="M11 6.25a.75.75 0 1 1-1.5 0v3.5a.75.75 0 1 1 1.5 0v-3.5zm-5 0a.75.75 0 1 1-1.5 0v3.5a.75.75 0 1 1 1.5 0v-3.5z"/></svg>`;
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // Logika Salin No. Rekening
+            const copyButton = document.getElementById('copy-button');
+            const accountNumber = document.getElementById('account-number').textContent.trim();
+            const copyMessage = document.getElementById('copy-message');
+
+            copyButton.addEventListener('click', () => {
+                const tempInput = document.createElement('input');
+                tempInput.value = accountNumber;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                
+                copyMessage.classList.remove('opacity-0');
+                copyMessage.classList.add('opacity-100');
+                setTimeout(() => {
+                    copyMessage.classList.remove('opacity-100');
+                    copyMessage.classList.add('opacity-0');
+                }, 2000);
+            });
+
+            // Logika Form RSVP
+            const rsvpForm = document.getElementById('rsvp-form');
+            const messageBox = document.getElementById('message-box');
+
+            rsvpForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                messageBox.classList.remove('hidden');
+                messageBox.classList.remove('bg-red-200', 'text-red-700');
+                messageBox.classList.add('bg-green-200', 'text-green-700');
+                messageBox.textContent = 'Terima kasih atas ucapan dan konfirmasinya!';
+                rsvpForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
